@@ -1,0 +1,352 @@
+You are a senior Python software engineer and full-stack architect.
+
+Generate a **complete web application scaffold** using **Python 3.9 and FastAPI** following clean architecture and best practices. Use the current folder to generate all the files so I can push it to github.
+
+The goal is to create a **modular web application with HTML views, JSON APIs, VueJS frontend logic, and SQLite storage**.
+
+Return the output as **complete project files with folder structure and code for each file**.
+
+# Base Requirements
+
+* Backend framework: **FastAPI**
+* Python version: **3.9**
+* Database: **SQLite**
+* ORM: **SQLAlchemy**
+* Template engine: **Jinja2**
+* Frontend JS: **Vue.js**
+* CSS/UI: **Bootstrap 5.3**
+* Data table plugin: **DataTables (https://datatables.net/)**
+* CSV processing: **pandas or csv**
+* Password hashing: **passlib or bcrypt**
+* File uploads supported
+* Authentication with session or token
+* Generate a **requirements.txt**
+
+# Project Structure
+
+Follow a layered architecture and generate the following folders:
+
+project_root/
+app/
+main.py
+config.py
+
+api/                 # JSON APIs
+v1/
+users.py
+files.py
+results.py
+
+controllers/         # request handlers
+auth_controller.py
+user_controller.py
+file_controller.py
+ingest_controller.py
+
+models/              # SQLAlchemy models
+base.py
+user.py
+uploaded_file.py
+game_result.py
+
+schemas/             # pydantic schemas
+user_schema.py
+file_schema.py
+result_schema.py
+
+services/            # business logic
+auth_service.py
+user_service.py
+file_service.py
+ingest_service.py
+
+database/
+session.py
+init_db.py
+
+templates/           # HTML views
+base.html
+login.html
+dashboard.html
+
+users/
+list.html
+create.html
+
+files/
+list.html
+upload.html
+
+results/
+list.html
+
+static/
+css/
+js/
+images/
+
+js/
+app.js
+users.js
+files.js
+results.js
+
+css/
+custom.css
+
+uploads/             # uploaded files
+
+routers/             # FastAPI routers
+html_routes.py
+api_routes.py
+
+requirements.txt
+
+# Routing Design
+
+Separate routes for **HTML views and JSON APIs**:
+
+HTML pages:
+
+```
+/login
+/dashboard
+/users
+/users/create
+/users/view/{id}
+/files
+/results
+```
+
+JSON API:
+
+```
+/api/v1/users
+/api/v1/files
+/api/v1/results
+/api/v1/ingest
+```
+
+# Authentication
+
+Implement authentication with:
+
+* Login page using **Bootstrap 5.3 Sign-in template**
+  https://getbootstrap.com/docs/5.3/examples/sign-in/
+
+Requirements:
+
+* POST form submission (NOT ajax)
+* username/password authentication
+* password hashing
+* login session
+* redirect to dashboard
+* protect routes that require authentication
+* OAuth2 with Password (and hashing), Bearer with JWT tokens¶
+* Use the suggested libraries: PyJWT and pwdlib[argon2]
+* create a default user with username: admin and password: testing123
+
+# Dashboard UI
+
+Use the **Bootstrap 5.3 Dashboard example**
+
+https://getbootstrap.com/docs/5.3/examples/dashboard/
+
+Requirements:
+
+* sidebar navigation
+* main content area
+* sections loaded dynamically
+* menu loads via HTML request after login
+
+# Template Engine
+
+Use **Jinja2 template inheritance**
+
+base.html
+contains:
+
+* navbar
+* sidebar
+* JS imports
+* Bootstrap
+* Vue initialization
+
+Other templates extend base.html.
+
+# Static Files
+
+Create folders:
+
+static/css
+static/js
+static/images
+
+Include Bootstrap and DataTables.
+
+# VueJS Usage
+
+Vue should handle:
+
+* ajax calls to APIs
+* form submission
+* table refresh
+* file uploads
+* image uploads
+
+# Module 1: User Management
+
+Database table: users
+
+Fields:
+
+* id
+* username
+* email
+* password_hash
+* image_path
+* created_at
+
+Pages:
+
+1. User list 
+* page with links to view the user data, edit and delete it. Except current user.
+* DataTables listing
+* AJAX data loading
+
+2. Create user page
+
+Form fields:
+
+* username
+* email
+* password
+* confirm password field
+* image upload
+
+Requirements:
+
+* image uploaded via **AJAX**
+* stored in `/uploads/users/`
+* preview supported
+
+# Module 2: CSV Upload Management
+
+Database table: uploaded_files
+
+Fields:
+
+* id
+* filename
+* path
+* version
+* uploaded_at
+* status
+
+Pages:
+
+File List Page
+
+Features:
+
+* list uploaded files
+* version tracking
+* upload new CSV
+* button/link to **ingest**
+* buttons in the list to ingest file or delete it.
+
+Upload Page:
+
+* CSV file upload
+* saved to `/uploads/csv/`
+
+# CSV Ingestion Process
+
+When clicking **Ingest**:
+
+Server reads CSV file and inserts rows into:
+
+Table: game_results
+
+Structure:
+
+date STRING
+time STRING
+comp STRING
+round STRING
+day STRING
+venue STRING
+result STRING
+gf INT
+ga INT
+opponent STRING
+xg FLOAT
+xga FLOAT
+poss FLOAT
+attendance INT
+captain STRING
+formation STRING
+opp_formation STRING
+referee STRING
+match_report STRING
+notes STRING
+sh FLOAT
+sot FLOAT
+dist FLOAT
+fk FLOAT
+pk FLOAT
+pkatt FLOAT
+team STRING
+season INT
+
+Implement:
+
+* ingestion service
+* CSV parsing
+* bulk inserts
+* ingestion status
+* each time a file is ingested all records of the game_results are deleted.
+
+# Module 3: Results Explorer
+
+Page:
+
+/results
+
+Features:
+
+* list all game_results
+* use **DataTables**
+* filtering
+* sorting
+* pagination
+* AJAX loading
+
+# Additional Requirements
+
+Implement:
+
+* proper FastAPI routers
+* dependency injection for DB sessions
+* service layer for business logic
+* controllers for request handling
+* validation with Pydantic schemas
+* clear comments in code
+* example seed data
+
+# Output Format
+
+Return:
+
+1. Folder structure
+2. requirements.txt
+3. main.py
+4. models
+5. routers
+6. controllers
+7. services
+8. templates
+9. static JS files
+10. example database initialization script
+
+The result should be a **complete runnable project scaffold**.

@@ -1,0 +1,55 @@
+
+========= application
+
+- generate a python fastapi application with python 3.9 as the base setup
+- generate a requirements.txt file with all the library dependencies
+- generate the folder paths based on the best practices to separate the application in different layers: html views, js static files, json api and a url separate path for the html responses from the server.
+- generate the models to work with sqlite as the data storage
+- generate the controllers for the api request handlers
+- for the html/css design use the bootstrap 5.3 plugin with the example of the main screen from https://getbootstrap.com/docs/5.3/examples/dashboard/#
+- for the login page use the example https://getbootstrap.com/docs/5.3/examples/sign-in/
+- folder for static files css, images and js
+- js using vue js
+- a specific login page with login that does a full post request and not ajax
+- a main menu page that requires the login and loads the menu with the html request
+- each section is loaded using ajax for the list with html or json formatted data
+- use jinja2 templates with inheritance
+- the first module is to manage users, we need a list page, then a form to create users with passwords included and also an image that we need to upload with ajax.
+- the second module allows the upload of csv files, these files reference is store in a table so we can see different versions.
+- in the list of files there must be a link to send a request to the server to "ingest" the file
+- the ingest method takes all the rows of the files and ingest them in a table called game_results. The structure of the table is the following:
+date, STRING
+time, STRING
+comp, STRING
+round, STRING
+day, STRING
+venue, STRING
+result, STRING
+gf, INT
+ga, INT
+opponent, STRING
+xg, FLOAT
+xga, FLOAT
+poss, FLOAT
+attendance, INT
+captain, STRING
+formation, STRING
+opp_formation, STRING
+referee, STRING
+match report, STRING
+notes, STRING
+sh, FLOAT
+sot, FLOAT
+dist, FLOAT
+fk, FLOAT
+pk, FLOAT
+pkatt, FLOAT
+team, STRING
+season, INT
+- we need another page with the js puglin https://datatables.net/ to list the results and be able to do filtering
+
+
+- each module has a list page html file, for the load of the forms use a specific page but all request should be done using ajax, including file upload
+
+- python3.9 -m uvicorn main:app --reload
+python3.9 -m uvicorn app.main:app --reload

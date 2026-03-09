@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Files{% endblock %}
+{% block content %}
+<h2>Uploaded CSV Files</h2>
+<table id="files-table" class="table table-striped">
+    <thead><tr><th>ID</th><th>Name</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for f in files %}
+    <tr>
+        <td>{{ f.id }}</td><td>{{ f.filename }}</td><td>{{ f.status }}</td>
+        <td>
+            <form method="post" action="/files/ingest/{{ f.id }}"><button class="btn btn-sm btn-success">Ingest</button></form>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/files.js"></script>
+{% endblock %}
