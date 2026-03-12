@@ -14,4 +14,8 @@ Web application to visualize results of the Premier League Football games
 - Added blue action buttons on pages for add user/upload CSV.
 - Prepared initial commit and documented modifications.
 - Updated `requirements.txt` with additional dependencies (bcrypt, itsdangerous, numpy, pydantic[email]) and version bumps.
+- Refactored templates and controllers for login-page isolation and protected routes; added consistent dashboard header, toolbar buttons, and Bootstrap icons across pages.
+- Adjusted CSS and base layout to mirror Bootstrap dashboard example; removed custom sidebar rules.
+- Sanitized CSV column names during ingestion.
+- Added logout route and improved session handling.
 

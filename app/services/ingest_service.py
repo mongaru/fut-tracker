@@ -8,6 +8,8 @@ def ingest_csv(db: Session, file_path: str):
     db.query(result_model.GameResult).delete()
     db.commit()
     df = pd.read_csv(file_path)
+    # sanitize column names to match model attrs (replace spaces with underscores)
+    df.columns = [c.strip().lower().replace(' ', '_') for c in df.columns]
     # bulk insert
     records = df.to_dict(orient="records")
     objs = [result_model.GameResult(**r) for r in records]

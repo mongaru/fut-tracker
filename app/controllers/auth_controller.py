@@ -23,6 +23,11 @@ async def login_post(
     return RedirectResponse(url="/dashboard", status_code=302)
 
 
+async def logout(request: Request):
+    request.session.pop("user_id", None)
+    return RedirectResponse(url="/login", status_code=302)
+
+
 def require_login(request: Request):
     if "user_id" not in request.session:
         raise HTTPException(status_code=302, detail="Redirect", headers={"Location": "/login"})
