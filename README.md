@@ -13,4 +13,5 @@ Web application to visualize results of the Premier League Football games
 - Improved base template with CDN links for Bootstrap icons; integrated dashboard example layout.
 - Added blue action buttons on pages for add user/upload CSV.
 - Prepared initial commit and documented modifications.
+- Updated `requirements.txt` with additional dependencies (bcrypt, itsdangerous, numpy, pydantic[email]) and version bumps.
 
